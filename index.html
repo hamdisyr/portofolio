@@ -50,14 +50,56 @@
       transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    /* Animasi muncul halus saat di-scroll */
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .scroll-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Animasi teks masuk di layar Get in Touch */
+    @keyframes fadeUpSlow {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-welcome-1 { animation: fadeUpSlow 0.8s ease-out forwards; }
+    .animate-welcome-2 { opacity: 0; animation: fadeUpSlow 0.8s ease-out 0.2s forwards; }
+    .animate-welcome-3 { opacity: 0; animation: fadeUpSlow 0.8s ease-out 0.4s forwards; }
+    .animate-welcome-4 { opacity: 0; animation: fadeUpSlow 0.8s ease-out 0.6s forwards; }
+
+    /* Transisi sorotan saat menu bar diklik */
+    @keyframes sectionPulse {
+      0% { filter: brightness(1); transform: scale(1); }
+      40% { filter: brightness(1.06); transform: scale(1.004); }
+      100% { filter: brightness(1); transform: scale(1); }
+    }
+    .section-transition {
+      animation: sectionPulse 0.7s ease-out;
+    }
+
     /* Print styles for "Print / Save CV" */
     @media print {
       body {
         background: #ffffff !important;
         color: #0F172A !important;
       }
-      nav, #mobile-menu, .no-print, #toast {
+      nav, #mobile-menu, .no-print, #toast, #welcome-overlay, #bg-stars, #music-toggle {
         display: none !important;
+      }
+      .scroll-reveal {
+        opacity: 1 !important;
+        transform: none !important;
       }
       section {
         padding-top: 1.5rem !important;
@@ -77,8 +119,11 @@
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-600 dark:selection:text-emerald-300 transition-colors duration-300">
 
-  <!-- Toast Notification (Replaces alert) -->
-  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-3 rounded-xl bg-slate-900 dark:bg-emerald-600 text-white px-5 py-3.5 shadow-xl border border-slate-700 dark:border-emerald-400/30 transition-all duration-300">
+  <!-- Canvas Bintang untuk Bagian Dalam Website -->
+  <canvas id="bg-stars" class="fixed inset-0 z-30 pointer-events-none opacity-55"></canvas>
+
+  <!-- Toast Notification (Posisi di atas tombol musik agar tidak bertumpuk) -->
+  <div id="toast" class="fixed bottom-20 right-5 z-50 hidden items-center gap-3 rounded-xl bg-slate-900 dark:bg-emerald-600 text-white px-5 py-3.5 shadow-xl border border-slate-700 dark:border-emerald-400/30 transition-all duration-300">
     <svg class="w-5 h-5 text-emerald-400 dark:text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
     </svg>
@@ -89,7 +134,7 @@
   <nav class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16">
-  <!-- Brand / Monogram -->
+        <!-- Brand / Monogram -->
         <a href="#hero" class="flex items-center gap-3 group">
           <img src="Desain tanpa judul (27).png" alt="Hamdi Syukron" class="w-10 h-10 rounded-xl object-cover object-top border border-emerald-500/30 shadow-md shadow-emerald-500/20 group-hover:scale-105 transition-transform">
           <div class="hidden sm:block">
@@ -201,7 +246,7 @@
                 onerror="this.style.display='none'; document.getElementById('avatar-fallback').classList.remove('hidden'); document.getElementById('avatar-fallback').classList.add('flex');"
               />
 
-              <!-- Fallback Monogram (jika file gambar tidak ditemukan) -->
+              <!-- Fallback Monogram -->
               <div id="avatar-fallback" class="hidden w-full h-full bg-slate-900 flex-col items-center justify-center p-6 text-center">
                 <div class="w-24 h-24 rounded-2xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center text-white font-display font-extrabold text-4xl shadow-lg shadow-emerald-500/30 mb-4">
                   HS
@@ -708,6 +753,42 @@
     </div>
   </section>
 
+  <!-- Layar Pembuka (Welcome Screen) -->
+  <div id="welcome-overlay" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-slate-950/95 backdrop-blur-xl text-center px-6 transition-all duration-700 overflow-hidden">
+    <!-- Canvas Bintang di Layar Pembuka -->
+    <canvas id="welcome-stars" class="absolute inset-0 pointer-events-none"></canvas>
+
+    <div class="relative z-10 max-w-lg space-y-6">
+      <span class="animate-welcome-1 inline-block px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-medium tracking-widest uppercase">
+        Hamdi Syukron
+      </span>
+      <h1 class="animate-welcome-2 text-4xl sm:text-5xl font-bold text-white tracking-tight">
+        Welcome to My Portfolio
+      </h1>
+      <p class="animate-welcome-3 text-slate-400 text-sm sm:text-base">
+        Information Systems Graduate &bull; IT Support Specialist &bull; Data Science Enthusiast
+      </p>
+      <div class="animate-welcome-4">
+        <button onclick="enterPortfolio()"
+          class="mt-4 inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-semibold text-sm shadow-lg shadow-emerald-500/30 hover:scale-105 hover:from-emerald-400 hover:to-emerald-500 transition-all cursor-pointer">
+          <span>Get in Touch</span>
+          <span>&rarr;</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pemutar Musik Mini (My Song) -->
+  <audio id="bg-music" loop>
+    <source src="kissitbetter.mp3" type="audio/mpeg">
+  </audio>
+
+  <button id="music-toggle" onclick="toggleMusic()" title="Play / Pause Musik"
+    class="fixed bottom-5 right-5 z-50 flex items-center gap-2 px-4 py-2.5 rounded-full bg-slate-900/90 dark:bg-emerald-600/90 text-white text-xs font-medium shadow-lg backdrop-blur-md border border-emerald-500/30 hover:scale-105 transition-all cursor-pointer">
+    <span id="music-icon">🔇</span>
+    <span id="music-text">Play Song</span>
+  </button>
+
   <!-- Interactive JavaScript -->
   <script>
     // 1. Dark / Light Mode Toggle
@@ -753,19 +834,19 @@
 
     // 4. Animate Skill Bars on Scroll
     const skillBars = document.querySelectorAll('.skill-bar-fill');
-    const observer = new IntersectionObserver((entries) => {
+    const skillObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           const bar = entry.target;
           bar.style.width = bar.dataset.width;
-          observer.unobserve(bar);
+          skillObserver.unobserve(bar);
         }
       });
     }, { threshold: 0.3 });
 
-    skillBars.forEach(bar => observer.observe(bar));
+    skillBars.forEach(bar => skillObserver.observe(bar));
 
-    // 5. Toast Helper (Replaces alert)
+    // 5. Toast Helper
     function showToast(msg) {
       const toast = document.getElementById('toast');
       const toastMsg = document.getElementById('toast-message');
@@ -814,74 +895,125 @@
       document.body.removeChild(dummy);
       showToast('Portfolio URL copied to clipboard!');
     }
-  </script>
-<!-- Layar Pembuka (Welcome Screen) -->
-<div id="welcome-overlay" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-slate-950/95 backdrop-blur-xl text-center px-6 transition-all duration-700">
-  <div class="max-w-lg space-y-6">
-    <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-medium tracking-widest uppercase">
-      Hamdi Syukron
-    </span>
-    <h1 class="text-4xl sm:text-5xl font-bold text-white tracking-tight">
-      Welcome to My Portfolio
-    </h1>
-    <p class="text-slate-400 text-sm sm:text-base">
-      Information Systems Graduate &bull; IT Support Specialist &bull; Data Science Enthusiast
-    </p>
-    <button onclick="enterPortfolio()"
-      class="mt-4 inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-semibold text-sm shadow-lg shadow-emerald-500/30 hover:scale-105 hover:from-emerald-400 hover:to-emerald-500 transition-all cursor-pointer">
-      <span>Get in Touch</span>
-      <span>&rarr;</span>
-    </button>
-  </div>
-</div>
 
-<!-- Pemutar Musik Mini (My Song) -->
-<audio id="bg-music" loop>
-  <source src="kissitbetter.mp3" type="audio/mpeg">
-</audio>
+    // 8. Kontrol Musik & Welcome Screen
+    const music = document.getElementById('bg-music');
+    const musicIcon = document.getElementById('music-icon');
+    const welcomeOverlay = document.getElementById('welcome-overlay');
+    let isPlaying = false;
 
-<button id="music-toggle" onclick="toggleMusic()" title="Play / Pause Musik"
-  class="fixed bottom-5 right-5 z-50 flex items-center gap-2 px-4 py-2.5 rounded-full bg-slate-900/90 dark:bg-emerald-600/90 text-white text-xs font-medium shadow-lg backdrop-blur-md border border-emerald-500/30 hover:scale-105 transition-all cursor-pointer">
-  <span id="music-icon">🔇</span>
-  <span id="music-text">Play Song</span>
-</button>
+    music.volume = 0.4;
 
-<script>
-  const music = document.getElementById('bg-music');
-  const musicIcon = document.getElementById('music-icon');
-  const welcomeOverlay = document.getElementById('welcome-overlay');
-  let isPlaying = false;
-
-  music.volume = 0.4; // Volume awal 40%
-
-  function updateUI(playing) {
-    isPlaying = playing;
-    musicIcon.textContent = playing ? '🔊' : '🔇';
-  }
-
-  function enterPortfolio() {
-    // 1. Putar lagu saat tombol Get in Touch diklik
-    music.play().then(() => {
-      updateUI(true);
-    }).catch(() => {});
-
-    // 2. Hilangkan layar pembuka dengan efek fade-out halus
-    welcomeOverlay.classList.add('opacity-0', 'pointer-events-none');
-    setTimeout(() => {
-      welcomeOverlay.style.display = 'none';
-    }, 700);
-  }
-
-  function toggleMusic() {
-    if (isPlaying) {
-      music.pause();
-      updateUI(false);
-    } else {
-      music.play();
-      updateUI(true);
+    function updateUI(playing) {
+      isPlaying = playing;
+      musicIcon.textContent = playing ? '🔊' : '🔇';
     }
-  }
-</script>
-  
+
+    function enterPortfolio() {
+      music.play().then(() => updateUI(true)).catch(() => {});
+      welcomeOverlay.classList.add('opacity-0', 'pointer-events-none', 'scale-105');
+      setTimeout(() => {
+        welcomeOverlay.style.display = 'none';
+      }, 700);
+    }
+
+    function toggleMusic() {
+      if (isPlaying) {
+        music.pause();
+        updateUI(false);
+      } else {
+        music.play();
+        updateUI(true);
+      }
+    }
+
+    // 9. Animasi Bintang-Bintang (Starfield)
+    function initStarfield(canvasId, starCount, colorRGB) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let stars = [];
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      function createStars() {
+        stars = Array.from({ length: starCount }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          radius: Math.random() * 1.8 + 0.4,
+          speedY: Math.random() * 0.25 + 0.05,
+          alpha: Math.random(),
+          alphaChange: (Math.random() * 0.015 + 0.005) * (Math.random() < 0.5 ? 1 : -1)
+        }));
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        stars.forEach(s => {
+          s.y -= s.speedY;
+          if (s.y < 0) {
+            s.y = canvas.height;
+            s.x = Math.random() * canvas.width;
+          }
+          s.alpha += s.alphaChange;
+          if (s.alpha <= 0.15 || s.alpha >= 1) s.alphaChange *= -1;
+
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${colorRGB}, ${s.alpha})`;
+          ctx.fill();
+        });
+        requestAnimationFrame(animate);
+      }
+
+      resize();
+      createStars();
+      animate();
+      window.addEventListener('resize', () => {
+        resize();
+        createStars();
+      });
+    }
+
+    initStarfield('welcome-stars', 90, '167, 243, 208');
+    initStarfield('bg-stars', 65, '16, 185, 129');
+
+    // 10. Animasi Tulisan & Elemen saat Scroll + Transisi Klik Menu Bar
+    document.addEventListener('DOMContentLoaded', () => {
+      const targets = document.querySelectorAll('section h2, section h3, section p, section .grid > div, section article, section li');
+      targets.forEach((el, index) => {
+        el.classList.add('scroll-reveal');
+        el.style.transitionDelay = `${(index % 4) * 70}ms`;
+      });
+
+      const scrollObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+      targets.forEach(el => scrollObserver.observe(el));
+
+      // Transisi halus saat klik menu bar
+      document.querySelectorAll('nav a[href^="#"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          const targetId = link.getAttribute('href');
+          const targetEl = document.querySelector(targetId);
+          if (targetEl) {
+            e.preventDefault();
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            targetEl.classList.remove('section-transition');
+            void targetEl.offsetWidth;
+            targetEl.classList.add('section-transition');
+          }
+        });
+      });
+    });
+  </script>
 </body>
 </html>
