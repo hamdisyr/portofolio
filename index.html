@@ -94,7 +94,7 @@
     .animate-welcome-3 { opacity: 0; animation: fadeUpSlow 0.8s ease-out 0.4s forwards; }
     .animate-welcome-4 { opacity: 0; animation: fadeUpSlow 0.8s ease-out 0.6s forwards; }
 
-    /* Motion Graphic Keyframes (Welcome Screen & Get in Touch) */
+    /* Motion Graphic Keyframes (Welcome Screen, Hero & Get in Touch) */
     @keyframes spinSlow {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
@@ -122,6 +122,25 @@
       0% { transform: translateX(-120%) skewX(-20deg); }
       100% { transform: translateX(220%) skewX(-20deg); }
     }
+    @keyframes gradientFlow {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    @keyframes auroraDrift {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      33% { transform: translate(25px, -18px) scale(1.08); }
+      66% { transform: translate(-18px, 15px) scale(0.95); }
+    }
+    @keyframes scanBeam {
+      0% { transform: translateY(-100%); opacity: 0; }
+      30% { opacity: 0.6; }
+      70% { opacity: 0.6; }
+      100% { transform: translateY(420%); opacity: 0; }
+    }
+    @keyframes blinkCaret {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
 
     .animate-spin-slow { animation: spinSlow 24s linear infinite; }
     .animate-spin-reverse { animation: spinReverse 18s linear infinite; }
@@ -133,6 +152,15 @@
     }
     .animate-blob-pulse { animation: blobPulse 7s ease-in-out infinite; }
     .animate-shimmer { animation: shimmerSweep 3.2s ease-in-out infinite; }
+    .animate-gradient-text {
+      background-size: 200% auto;
+      animation: gradientFlow 5s ease infinite;
+    }
+    .animate-aurora-1 { animation: auroraDrift 11s ease-in-out infinite; }
+    .animate-aurora-2 { animation: auroraDrift 14s ease-in-out 2s infinite reverse; }
+    .animate-scan-beam { animation: scanBeam 5.5s ease-in-out infinite; }
+    .animate-caret { animation: blinkCaret 0.9s step-end infinite; }
+
     .animate-marquee {
       display: flex;
       width: max-content;
@@ -140,6 +168,15 @@
     }
     .marquee-container:hover .animate-marquee {
       animation-play-state: paused;
+    }
+
+    /* 3D Tilt Wrapper untuk Kartu Foto Hero */
+    .hero-tilt-wrapper {
+      perspective: 1100px;
+    }
+    .hero-tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
     }
 
     /* Transisi sorotan saat menu bar diklik */
@@ -256,20 +293,38 @@
     </div>
   </nav>
 
-  <!-- 1. HERO SECTION -->
+  <!-- 1. HERO SECTION (MOTION GRAPHIC EDITION) -->
   <section id="hero" class="relative overflow-hidden bg-grid-pattern pt-16 pb-20 sm:pt-24 sm:pb-28">
+    <!-- Ambient Aurora Motion Blobs -->
+    <div class="pointer-events-none absolute -top-24 -left-20 w-96 h-96 rounded-full bg-emerald-500/15 dark:bg-emerald-500/20 blur-3xl animate-aurora-1 no-print"></div>
+    <div class="pointer-events-none absolute top-1/3 -right-24 w-[28rem] h-[28rem] rounded-full bg-teal-400/15 dark:bg-teal-500/15 blur-3xl animate-aurora-2 no-print"></div>
+
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="grid lg:grid-cols-12 gap-10 items-center">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        
         <!-- Hero Text -->
-        <div class="lg:col-span-8 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-400 text-xs font-bold tracking-wider uppercase">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            PORTFOLIO 2026 • INFORMATION SYSTEMS
+        <div class="lg:col-span-7 xl:col-span-8 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-400 text-xs font-bold tracking-wider uppercase backdrop-blur-sm">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+            PORTFOLIO 2026 &bull; INFORMATION SYSTEMS
           </div>
 
           <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
-            Hello Everyone, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-teal-400">Hamdi Syukron</span>
+            Hello Everyone, I'm <br class="hidden sm:block" />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 via-teal-300 to-emerald-500 animate-gradient-text">
+              Hamdi Syukron
+            </span>
           </h1>
+
+          <!-- Dynamic Role Typewriter Pill -->
+          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm backdrop-blur-md no-print">
+            <span class="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400">&gt;_</span>
+            <span id="hero-typewriter" class="text-xs sm:text-sm font-mono font-semibold text-slate-700 dark:text-slate-200">IT Support Specialist</span>
+            <span class="w-0.5 h-4 bg-emerald-500 animate-caret"></span>
+          </div>
 
           <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
             Information Systems Graduate <span class="font-semibold text-slate-900 dark:text-white">(Cum Laude, GPA 3.76)</span> | IT Support Specialist &amp; Data Science Enthusiast
@@ -277,16 +332,17 @@
 
           <!-- CTA Buttons -->
           <div class="flex flex-wrap items-center gap-3.5 pt-2 no-print">
-            <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold shadow-lg shadow-emerald-500/25 transition-all hover:-translate-y-0.5">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <a href="#contact" class="relative overflow-hidden group inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold shadow-lg shadow-emerald-500/25 transition-all hover:-translate-y-0.5">
+              <span class="absolute inset-0 w-1/2 h-full bg-white/20 blur-sm animate-shimmer pointer-events-none"></span>
+              <svg class="w-5 h-5 relative z-10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
               </svg>
-              Contact Me
+              <span class="relative z-10">Contact Me</span>
             </a>
             <a href="#experience" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 dark:hover:border-emerald-500 text-slate-800 dark:text-slate-100 font-semibold transition-all hover:-translate-y-0.5">
               View Experience
             </a>
-            <button onclick="window.print()" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white font-semibold transition-all hover:-translate-y-0.5">
+            <button onclick="window.print()" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white font-semibold transition-all hover:-translate-y-0.5 cursor-pointer">
               <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
               </svg>
@@ -322,57 +378,96 @@
           </div>
         </div>
 
-        <!-- Formal Profile Photo Card -->
-        <div class="lg:col-span-4 flex justify-center lg:justify-end">
-          <div class="relative w-64 h-80 sm:w-72 sm:h-96 rounded-3xl bg-gradient-to-br from-emerald-500/30 via-teal-500/20 to-slate-200 dark:to-slate-800 p-1.5 shadow-2xl shadow-emerald-500/15">
-            <div class="w-full h-full rounded-[20px] bg-white dark:bg-slate-100 overflow-hidden relative border border-emerald-500/20">
-              <!-- Subtle Studio Glow -->
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-900/75 via-transparent to-transparent z-10 pointer-events-none"></div>
+        <!-- Formal Profile Photo Card dengan 3D Tilt & Orbit Motion Graphic -->
+        <div class="lg:col-span-5 xl:col-span-4 flex justify-center lg:justify-end">
+          <div class="relative flex items-center justify-center hero-tilt-wrapper">
+            
+            <!-- Cincin Orbit Radar di Belakang Foto -->
+            <div class="pointer-events-none absolute w-[310px] h-[310px] sm:w-[370px] sm:h-[370px] rounded-full border border-dashed border-emerald-500/35 animate-spin-slow no-print">
+              <span class="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-emerald-400 shadow-[0_0_12px_#34d399]"></span>
+            </div>
+            <div class="pointer-events-none absolute w-[260px] h-[260px] sm:w-[310px] sm:h-[310px] rounded-full border border-teal-400/25 animate-spin-reverse no-print">
+              <span class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-teal-300 shadow-[0_0_10px_#5eead4]"></span>
+            </div>
 
-              <!-- Profile Image -->
-              <img
-                src="Desain tanpa judul (27).png"
-                alt="Hamdi Syukron"
-                class="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-105"
-                onerror="this.style.display='none'; document.getElementById('avatar-fallback').classList.remove('hidden'); document.getElementById('avatar-fallback').classList.add('flex');"
-              />
+            <!-- Kartu Foto Utama (Bisa Miring 3D Saat Disentuh Kursor) -->
+            <div id="hero-profile-card" class="hero-tilt-card relative w-64 h-80 sm:w-72 sm:h-96 rounded-3xl bg-gradient-to-br from-emerald-400/50 via-teal-500/30 to-slate-200 dark:to-slate-800 p-1.5 shadow-2xl shadow-emerald-500/20">
+              <div class="w-full h-full rounded-[20px] bg-white dark:bg-slate-100 overflow-hidden relative border border-emerald-500/30">
+                <!-- Garis Scanner Halus Melintas -->
+                <div class="pointer-events-none absolute inset-x-0 h-16 bg-gradient-to-b from-transparent via-emerald-400/20 to-transparent z-20 animate-scan-beam no-print"></div>
 
-              <!-- Fallback Monogram -->
-              <div id="avatar-fallback" class="hidden w-full h-full bg-slate-900 flex-col items-center justify-center p-6 text-center">
-                <div class="w-24 h-24 rounded-2xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center text-white font-display font-extrabold text-4xl shadow-lg shadow-emerald-500/30 mb-4">
-                  HS
+                <!-- Subtle Studio Glow -->
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/10 to-transparent z-10 pointer-events-none"></div>
+
+                <!-- Profile Image -->
+                <img
+                  src="Desain tanpa judul (27).png"
+                  alt="Hamdi Syukron"
+                  class="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-105"
+                  onerror="this.style.display='none'; document.getElementById('avatar-fallback').classList.remove('hidden'); document.getElementById('avatar-fallback').classList.add('flex');"
+                />
+
+                <!-- Fallback Monogram -->
+                <div id="avatar-fallback" class="hidden w-full h-full bg-slate-900 flex-col items-center justify-center p-6 text-center">
+                  <div class="w-24 h-24 rounded-2xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center text-white font-display font-extrabold text-4xl shadow-lg shadow-emerald-500/30 mb-4">
+                    HS
+                  </div>
                 </div>
-              </div>
 
-              <!-- Name & Status Overlay -->
-              <div class="absolute bottom-0 left-0 right-0 p-5 z-20 text-left">
-                <h2 class="font-display font-bold text-lg text-white leading-tight">Hamdi Syukron</h2>
-                <p class="text-xs text-emerald-300 font-medium mt-0.5">Pekanbaru, Riau, Indonesia</p>
-                <div class="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/25 backdrop-blur-sm border border-emerald-400/40 text-emerald-200 text-[11px] font-semibold">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                  Open to Opportunities
+                <!-- Name & Status Overlay -->
+                <div class="absolute bottom-0 left-0 right-0 p-5 z-20 text-left">
+                  <h2 class="font-display font-bold text-lg text-white leading-tight">Hamdi Syukron</h2>
+                  <p class="text-xs text-emerald-300 font-medium mt-0.5">Pekanbaru, Riau, Indonesia</p>
+                  <div class="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/25 backdrop-blur-sm border border-emerald-400/40 text-emerald-200 text-[11px] font-semibold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Open to Opportunities
+                  </div>
                 </div>
               </div>
             </div>
+
+            <!-- Floating Motion Chips di Sekitar Foto -->
+            <div class="hidden sm:flex absolute -top-4 -left-6 z-30 px-3 py-1.5 rounded-xl bg-white/95 dark:bg-slate-900/95 border border-emerald-500/40 backdrop-blur-md shadow-xl animate-float-slow items-center gap-2 no-print">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span class="text-[11px] font-bold text-slate-800 dark:text-emerald-300">IEEE / Scopus Author</span>
+            </div>
+
+            <div class="hidden sm:flex absolute top-14 -right-8 z-30 px-3 py-1.5 rounded-xl bg-white/95 dark:bg-slate-900/95 border border-teal-500/40 backdrop-blur-md shadow-xl animate-float-delayed items-center gap-2 no-print">
+              <span class="text-[11px] font-bold text-slate-800 dark:text-teal-300">MikroTik &amp; SIMRS</span>
+            </div>
+
           </div>
         </div>
       </div>
 
-      <!-- Quick Highlight Stats Cards -->
+      <!-- Quick Highlight Stats Cards (Interactive Glow & Count-Up) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-14">
-        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:border-emerald-500/50 transition-colors">
-          <div class="text-2xl font-display font-extrabold text-emerald-600 dark:text-emerald-400">3.76 GPA</div>
+        <div class="group relative overflow-hidden rounded-2xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:border-emerald-500/60 hover:-translate-y-1 transition-all duration-300">
+          <div class="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-emerald-500 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+          <div class="text-2xl font-display font-extrabold text-emerald-600 dark:text-emerald-400">
+            <span class="hero-counter" data-target="3.76" data-decimals="2">3.76</span> GPA
+          </div>
           <div class="text-sm font-medium text-slate-600 dark:text-slate-300 mt-1">Cum Laude Graduate</div>
         </div>
-        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:border-emerald-500/50 transition-colors">
-          <div class="text-2xl font-display font-extrabold text-emerald-600 dark:text-emerald-400">2+ Years</div>
+
+        <div class="group relative overflow-hidden rounded-2xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:border-emerald-500/60 hover:-translate-y-1 transition-all duration-300">
+          <div class="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-emerald-500 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+          <div class="text-2xl font-display font-extrabold text-emerald-600 dark:text-emerald-400">
+            <span class="hero-counter" data-target="2" data-decimals="0">2</span>+ Years
+          </div>
           <div class="text-sm font-medium text-slate-600 dark:text-slate-300 mt-1">IT Support Exp.</div>
         </div>
-        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:border-emerald-500/50 transition-colors">
-          <div class="text-2xl font-display font-extrabold text-emerald-600 dark:text-emerald-400">4 Publications</div>
+
+        <div class="group relative overflow-hidden rounded-2xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:border-emerald-500/60 hover:-translate-y-1 transition-all duration-300">
+          <div class="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-emerald-500 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+          <div class="text-2xl font-display font-extrabold text-emerald-600 dark:text-emerald-400">
+            <span class="hero-counter" data-target="4" data-decimals="0">4</span> Publications
+          </div>
           <div class="text-sm font-medium text-slate-600 dark:text-slate-300 mt-1">IEEE / Scopus &amp; Journals</div>
         </div>
-        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:border-emerald-500/50 transition-colors">
+
+        <div class="group relative overflow-hidden rounded-2xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:border-emerald-500/60 hover:-translate-y-1 transition-all duration-300">
+          <div class="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-emerald-500 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
           <div class="text-2xl font-display font-extrabold text-emerald-600 dark:text-emerald-400">Top 3 Best</div>
           <div class="text-sm font-medium text-slate-600 dark:text-slate-300 mt-1">AI Mastery Project</div>
         </div>
@@ -974,7 +1069,7 @@
               </div>
             </div>
 
-            <!-- Kartu Kontak Langsung (WhatsApp, Email + Copy, Social Hub) -->
+            <!-- Kartu Kontak Langsung (WhatsApp, Email + Copy) -->
             <div class="space-y-3">
               <!-- WhatsApp -->
               <a href="https://wa.me/62895365793648" target="_blank" rel="noopener noreferrer"
@@ -1451,6 +1546,86 @@
       const scrollAmount = slider.clientWidth * 0.75;
       slider.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
     }
+
+    // 13. Hero Motion Graphic: Typewriter Role, 3D Tilt Photo Card & Stat Counter
+    (function initHeroMotion() {
+      // A. Typewriter Roles
+      const typeEl = document.getElementById('hero-typewriter');
+      const roles = [
+        'IT Support Specialist',
+        'SIMRS & MikroTik Network Admin',
+        'Data Science & AI Enthusiast',
+        'IEEE Xplore / Scopus Author'
+      ];
+      let roleIdx = 0, charIdx = 0, isDeleting = false;
+
+      function typeLoop() {
+        if (!typeEl) return;
+        const current = roles[roleIdx];
+        if (!isDeleting) {
+          typeEl.textContent = current.slice(0, charIdx + 1);
+          charIdx++;
+          if (charIdx === current.length) {
+            isDeleting = true;
+            setTimeout(typeLoop, 1800);
+            return;
+          }
+          setTimeout(typeLoop, 65);
+        } else {
+          typeEl.textContent = current.slice(0, charIdx - 1);
+          charIdx--;
+          if (charIdx === 0) {
+            isDeleting = false;
+            roleIdx = (roleIdx + 1) % roles.length;
+            setTimeout(typeLoop, 350);
+            return;
+          }
+          setTimeout(typeLoop, 35);
+        }
+      }
+      typeLoop();
+
+      // B. 3D Tilt pada Kartu Foto Profil
+      const profileCard = document.getElementById('hero-profile-card');
+      if (profileCard) {
+        profileCard.addEventListener('mousemove', (e) => {
+          const rect = profileCard.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          profileCard.style.transform = `rotateX(${(-y * 14).toFixed(2)}deg) rotateY(${(x * 14).toFixed(2)}deg) scale(1.02)`;
+        });
+        profileCard.addEventListener('mouseleave', () => {
+          profileCard.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+        });
+      }
+
+      // C. Animasi Count-Up pada Kartu Statistik
+      function runCounters() {
+        document.querySelectorAll('.hero-counter').forEach(counter => {
+          const target = parseFloat(counter.dataset.target);
+          const decimals = parseInt(counter.dataset.decimals || '0', 10);
+          const duration = 1200;
+          const start = performance.now();
+
+          function update(now) {
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            counter.textContent = (target * eased).toFixed(decimals);
+            if (progress < 1) requestAnimationFrame(update);
+          }
+          requestAnimationFrame(update);
+        });
+      }
+
+      runCounters();
+      const origEnter = window.enterPortfolio;
+      if (typeof origEnter === 'function') {
+        window.enterPortfolio = function () {
+          origEnter();
+          setTimeout(runCounters, 250);
+        };
+      }
+    })();
   </script>
 
 </body>
